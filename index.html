@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nox Zed</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;color:#f1edff;min-height:100vh;padding:24px 16px;
+background:radial-gradient(circle at 50% 0,#2b1a5e,#090716 65%) fixed}
+header{text-align:center;margin-bottom:24px}
+h1{font-size:2.4rem;letter-spacing:2px}
+header p{color:#b9aee6;margin-top:6px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:480px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid #7c5cff;border-radius:999px 999px 18px 18px;
+background:linear-gradient(#3b2585,#140f2e);padding:34px 8px 18px;box-shadow:0 0 18px #7c5cff66}
+button:active{transform:scale(.96)}
+button span{display:block;font-size:2.2rem;margin-bottom:8px}
+#msg{text-align:center;margin-top:22px;color:#8ff0ff;min-height:1.5em}
+</style>
+</head>
+<body>
+<header><h1 dir="ltr">Nox Zed</h1><p>اختار بوابتك</p></header>
+<main>
+<button><span>🏠</span>الرئيسية</button>
+<button><span>🧭</span>عالم الاستكشاف</button>
+<button><span>🎮</span>عالم الألعاب</button>
+<button><span>💬</span>عالم النقاشات</button>
+<button><span>👥</span>المجتمعات</button>
+<button><span>✉️</span>المحادثات</button>
+<button><span>👤</span>حسابي</button>
+</main>
+<p id="msg" aria-live="polite"></p>
+<script>
+document.querySelectorAll('button').forEach(function(b){
+  b.onclick=function(){
+    var name=b.textContent.replace(b.querySelector('span').textContent,'').trim();
+    document.getElementById('msg').textContent='بوابة «'+name+'» هتتفتح قريبًا ✨';
+  };
+});
+</script>
+</body>
+</html>
